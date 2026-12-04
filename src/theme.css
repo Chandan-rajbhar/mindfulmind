@@ -1,0 +1,418 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =========================================================
+   THE MINDFUL MIND — THEME TOKENS (CSS VARIABLES ONLY)
+   Default theme ("mindful") matches Stitch + mindfulmindla.com
+   ========================================================= */
+:root,
+[data-theme='mindful'] {
+  --color-surface: #FAF8F5;
+  --color-surface-card: #FFFFFF;
+  --color-surface-beige: #F3EEE8;
+  --color-on-surface: #2B2B2B;
+  --color-on-surface-muted: #59606D;
+  --color-primary: #1F3A5F;
+  --color-on-primary: #FFFFFF;
+  --color-secondary: #6BAED6;
+  --color-on-secondary: #001E2D;
+  --color-secondary-tint: #DCEBF5;
+  --color-on-secondary-tint: #1F3A5F;
+  --color-accent: #D9534F;
+  --color-on-accent: #171717;
+  --color-outline: #E4E2DF;
+  --color-scrim: #142030;
+  --color-shadow: rgba(31, 58, 95, 0.06);
+
+  /* Standard alias tokens */
+  --color-bg: var(--color-surface);
+  --color-hero: var(--color-primary);
+  --color-hero-text: var(--color-on-primary);
+  --color-ink: var(--color-on-surface);
+  --color-muted: var(--color-on-surface-muted);
+  --color-border: var(--color-outline);
+  --color-success: #1F7A54;
+  --color-warning: #B45309;
+  --color-danger: #B91C1C;
+
+  /* Ambient desktop frame tokens */
+  --color-frame-ambient: #111824;
+  --color-frame-bezel: #181B20;
+  --color-frame-bezel-edge: #353B45;
+  --color-frame-notch: #0E1014;
+  --color-frame-indicator: rgba(255, 255, 255, 0.35);
+}
+
+[data-theme='coral'] {
+  --color-surface: #FFF5EA;
+  --color-surface-card: #FFFFFF;
+  --color-surface-beige: #F9E9D8;
+  --color-on-surface: #231F20;
+  --color-on-surface-muted: #5C5354;
+  --color-primary: #B8324F;
+  --color-on-primary: #FFFFFF;
+  --color-secondary: #EF5A78;
+  --color-on-secondary: #FFFFFF;
+  --color-secondary-tint: #FDE4EA;
+  --color-on-secondary-tint: #8E2038;
+  --color-accent: #F2C14E;
+  --color-on-accent: #1A1612;
+  --color-outline: #EAD8C5;
+  --color-scrim: #261419;
+  --color-shadow: rgba(184, 50, 79, 0.08);
+  --color-bg: var(--color-surface);
+  --color-hero: #EF5A78;
+  --color-hero-text: #FFFFFF;
+  --color-ink: var(--color-on-surface);
+  --color-muted: var(--color-on-surface-muted);
+  --color-border: var(--color-outline);
+  --color-success: #1F7A54;
+  --color-warning: #9A5B00;
+  --color-danger: #B91C1C;
+}
+
+[data-theme='lime'] {
+  --color-surface: #F1F2F8;
+  --color-surface-card: #FFFFFF;
+  --color-surface-beige: #E5E8EE;
+  --color-on-surface: #1E2420;
+  --color-on-surface-muted: #525B55;
+  --color-primary: #1E2420;
+  --color-on-primary: #FFFFFF;
+  --color-secondary: #53705B;
+  --color-on-secondary: #FFFFFF;
+  --color-secondary-tint: #E2F1B8;
+  --color-on-secondary-tint: #1E2420;
+  --color-accent: #C6F135;
+  --color-on-accent: #141915;
+  --color-outline: #D6DAE3;
+  --color-scrim: #181E1A;
+  --color-shadow: rgba(30, 36, 32, 0.07);
+  --color-bg: var(--color-surface);
+  --color-hero: #1E2420;
+  --color-hero-text: #FFFFFF;
+  --color-ink: var(--color-on-surface);
+  --color-muted: var(--color-on-surface-muted);
+  --color-border: var(--color-outline);
+  --color-success: #1F7A54;
+  --color-warning: #9A5B00;
+  --color-danger: #B91C1C;
+}
+
+[data-theme='mint'] {
+  --color-surface: #ECF7F5;
+  --color-surface-card: #FFFFFF;
+  --color-surface-beige: #DCF0EC;
+  --color-on-surface: #132A29;
+  --color-on-surface-muted: #456160;
+  --color-primary: #0F4C4A;
+  --color-on-primary: #FFFFFF;
+  --color-secondary: #2B7A78;
+  --color-on-secondary: #FFFFFF;
+  --color-secondary-tint: #D1F5EE;
+  --color-on-secondary-tint: #0F4C4A;
+  --color-accent: #5EEAD4;
+  --color-on-accent: #0A2E2C;
+  --color-outline: #CBE4DF;
+  --color-scrim: #0D2928;
+  --color-shadow: rgba(15, 76, 74, 0.07);
+  --color-bg: var(--color-surface);
+  --color-hero: #0F4C4A;
+  --color-hero-text: #FFFFFF;
+  --color-ink: var(--color-on-surface);
+  --color-muted: var(--color-on-surface-muted);
+  --color-border: var(--color-outline);
+  --color-success: #15803D;
+  --color-warning: #9A5B00;
+  --color-danger: #B91C1C;
+}
+
+[data-theme='lavender'] {
+  --color-surface: #F3F0FF;
+  --color-surface-card: #FFFFFF;
+  --color-surface-beige: #E8E2FC;
+  --color-on-surface: #221A3E;
+  --color-on-surface-muted: #564D76;
+  --color-primary: #35256B;
+  --color-on-primary: #FFFFFF;
+  --color-secondary: #7C6AC4;
+  --color-on-secondary: #FFFFFF;
+  --color-secondary-tint: #E5DDFB;
+  --color-on-secondary-tint: #35256B;
+  --color-accent: #F9A8D4;
+  --color-on-accent: #251329;
+  --color-outline: #DDD6F3;
+  --color-scrim: #1F1542;
+  --color-shadow: rgba(53, 37, 107, 0.07);
+  --color-bg: var(--color-surface);
+  --color-hero: #35256B;
+  --color-hero-text: #FFFFFF;
+  --color-ink: var(--color-on-surface);
+  --color-muted: var(--color-on-surface-muted);
+  --color-border: var(--color-outline);
+  --color-success: #1F7A54;
+  --color-warning: #9A5B00;
+  --color-danger: #B91C1C;
+}
+
+/* =========================================================
+   APP SHELL & RESPONSIVE VIEWPORT RULES (NO vh/dvh/vw)
+   ========================================================= */
+:root {
+  --app-h: 100%;
+  --frame-scale: 1;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background-color: var(--color-surface);
+  color: var(--color-on-surface);
+  font-family: 'Nunito', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Mobile & Tablet (< 1025px or coarse pointer): full-bleed fixed shell */
+#app-shell {
+  position: fixed;
+  inset: 0;
+  height: var(--app-h, 100%);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: var(--color-surface);
+  color: var(--color-on-surface);
+}
+
+.phone-bezel-wrapper {
+  width: 100%;
+  height: 100%;
+}
+
+.phone-bezel {
+  width: 100%;
+  height: 100%;
+}
+
+.phone-notch,
+.phone-home-indicator {
+  display: none;
+}
+
+/* Tablet-only responsive grids (768px - 1024px) so desktop 390px frame stays 100% identical to mobile inspect */
+.tablet-container {
+  width: 100%;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.pins-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+  .tablet-container {
+    max-width: 820px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .services-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .pins-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+}
+
+@media (min-width: 960px) and (max-width: 1024px) {
+  .services-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Desktop Phone Frame ONLY at min-width: 1025px with hover: hover and pointer: fine */
+@media (min-width: 1025px) and (hover: hover) and (pointer: fine) {
+  body,
+  #root {
+    background-color: var(--color-frame-ambient);
+  }
+
+  .phone-bezel-wrapper {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(
+      circle at 50% 35%,
+      rgba(107, 174, 214, 0.16),
+      var(--color-frame-ambient) 68%
+    );
+    overflow: hidden;
+  }
+
+  .phone-bezel {
+    position: relative;
+    width: 414px;
+    height: 868px;
+    padding: 12px;
+    border-radius: 52px;
+    background-color: var(--color-frame-bezel);
+    border: 2px solid var(--color-frame-bezel-edge);
+    box-shadow:
+      0 30px 80px rgba(0, 0, 0, 0.55),
+      inset 0 0 0 2px rgba(255, 255, 255, 0.06);
+    transform: scale(var(--frame-scale, 0.88));
+    transform-origin: center center;
+    flex-shrink: 0;
+  }
+
+  .phone-screen-viewport {
+    position: relative;
+    width: 390px;
+    height: 844px;
+    border-radius: 40px;
+    overflow: hidden;
+    background-color: var(--color-surface);
+  }
+
+  /* Inside desktop frame: #app-shell fills the exact 390x844 inner screen */
+  #app-shell {
+    position: relative;
+    inset: auto;
+    width: 390px;
+    height: 844px;
+    border-radius: 40px;
+    overflow: hidden;
+  }
+
+  .phone-notch {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 112px;
+    height: 26px;
+    border-radius: 9999px;
+    background-color: var(--color-frame-notch);
+    z-index: 90;
+    pointer-events: none;
+  }
+
+  .phone-notch::after {
+    content: '';
+    width: 10px;
+    height: 10px;
+    border-radius: 9999px;
+    background: radial-gradient(circle, #2a3950 0%, #10141c 70%);
+    margin-left: 54px;
+  }
+
+  .phone-home-indicator {
+    display: block;
+    position: absolute;
+    bottom: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 128px;
+    height: 4px;
+    border-radius: 9999px;
+    background-color: var(--color-frame-indicator);
+    z-index: 90;
+    pointer-events: none;
+  }
+}
+
+/* Custom subtle scrollbars without horizontal overflow */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Mood range slider styling aligned to Stitch aesthetic */
+input[type='range'].mindful-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--color-outline);
+  outline: none;
+}
+input[type='range'].mindful-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: var(--color-primary);
+  border: 3px solid var(--color-surface-card);
+  box-shadow: 0 2px 6px rgba(31, 58, 95, 0.28);
+  cursor: pointer;
+}
+input[type='range'].mindful-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: var(--color-primary);
+  border: 3px solid var(--color-surface-card);
+  box-shadow: 0 2px 6px rgba(31, 58, 95, 0.28);
+  cursor: pointer;
+}
+
+/* Screen transition animation */
+@keyframes screenFadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.screen-enter {
+  animation: screenFadeSlide 240ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Accessible focus ring */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Respect reduced motion everywhere */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
